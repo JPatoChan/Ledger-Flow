@@ -1,6 +1,7 @@
 package com.ledgerflow.batch;
 
 import com.ledgerflow.transaction.TransactionRecord;
+import java.io.IOException;
 import java.sql.Date;
 import javax.sql.DataSource;
 import org.slf4j.Logger;
@@ -28,13 +29,17 @@ public class ImportJobConfiguration {
 
     @Bean
     @StepScope
-    FlatFileItemReader<String> transactionReader(@Value("#{jobParameters['inputFile']}") String inputFile) {
+    FlatFileItemReader<String> transactionReader(@Value("#{jobParameters['inputFile']}") String inputFile) throws IOException {
         if (inputFile == null || inputFile.isBlank()) {
             throw new IllegalArgumentException("The inputFile job parameter is required");
         }
+        FileSystemResource resource = new FileSystemResource(inputFile);
+        if (resource.contentLength() == 0) {
+            throw new IllegalArgumentException("CSV file must contain a header");
+        }
         return new FlatFileItemReaderBuilder<String>()
                 .name("transactionReader")
-                .resource(new FileSystemResource(inputFile))
+                .resource(resource)
                 .linesToSkip(1)
                 .skippedLinesCallback(line -> {
                     if (!"id,account_id,booked_on,amount,currency".equals(line)) {

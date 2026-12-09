@@ -15,11 +15,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 @SpringBootTest
+@AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
 class ImportJobIntegrationTest {
     @Container
@@ -27,6 +33,7 @@ class ImportJobIntegrationTest {
     @Autowired JobLauncher launcher;
     @Autowired Job importJob;
     @Autowired JdbcTemplate jdbc;
+    @Autowired MockMvc mvc;
     @TempDir Path temp;
 
     @DynamicPropertySource
@@ -34,10 +41,12 @@ class ImportJobIntegrationTest {
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
         registry.add("spring.datasource.password", postgres::getPassword);
+        registry.add("ledger.batch.chunk-size", () -> 2);
     }
 
     @Test
     void importsValidRowsSkipsInvalidRowsAndIsIdempotent() throws Exception {
+        jdbc.execute("DELETE FROM transactions");
         Path csv = temp.resolve("transactions.csv");
         Files.writeString(csv, """
                 id,account_id,booked_on,amount,currency
@@ -63,5 +72,35 @@ class ImportJobIntegrationTest {
         var execution = launcher.run(importJob, new JobParametersBuilder().addString("inputFile", csv.toString())
                 .toJobParameters());
         assertEquals(BatchStatus.FAILED, execution.getStatus());
+    }
+
+    @Test
+    void restartsAfterAWriterFailureFromTheLastCommittedChunk() throws Exception {
+        Path csv = temp.resolve("restart.csv");
+        Files.writeString(csv, """
+                id,account_id,booked_on,amount,currency
+                10000000-0000-0000-0000-000000000001,account,2024-01-02,1.00,USD
+                10000000-0000-0000-0000-000000000002,account,2024-01-02,2.00,USD
+                10000000-0000-0000-0000-000000000003,account,2024-01-02,9999.99,USD
+                """);
+        var parameters = new JobParametersBuilder().addString("inputFile", csv.toString()).toJobParameters();
+        jdbc.execute("ALTER TABLE transactions ADD CONSTRAINT test_failure CHECK (amount <> 9999.99)");
+        try {
+            assertEquals(BatchStatus.FAILED, launcher.run(importJob, parameters).getStatus());
+            assertEquals(2, jdbc.queryForObject("SELECT count(*) FROM transactions WHERE id::text LIKE '10000000%'", Integer.class));
+        } finally {
+            jdbc.execute("ALTER TABLE transactions DROP CONSTRAINT test_failure");
+        }
+        var restarted = launcher.run(importJob, parameters);
+        assertEquals(BatchStatus.COMPLETED, restarted.getStatus());
+        assertEquals(1, restarted.getStepExecutions().iterator().next().getReadCount());
+        assertEquals(3, jdbc.queryForObject("SELECT count(*) FROM transactions WHERE id::text LIKE '10000000%'", Integer.class));
+    }
+
+    @Test
+    void validatesApiPageSize() throws Exception {
+        mvc.perform(get("/api/transactions").param("size", "201")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/transactions").param("size", "1")).andExpect(status().isOk());
+        mvc.perform(get("/api/batch/executions")).andExpect(status().isOk());
     }
 }
