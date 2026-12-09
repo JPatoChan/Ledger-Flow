@@ -3,7 +3,7 @@ CREATE TABLE transactions (
     account_id VARCHAR(64) NOT NULL,
     booked_on DATE NOT NULL,
     amount NUMERIC(19, 2) NOT NULL,
-    currency CHAR(3) NOT NULL,
+    currency VARCHAR(3) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
