@@ -22,3 +22,89 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# IDE - VS Code
+.vscode/
+*.code-workspace
+
+# IDE - IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.DS_Store
+
+# IDE - Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+
+# IDE - Netbeans
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.properties.local
+
+# Generated datasets
+datasets/
+data/
+*.csv
+*.xlsx
+*.xls
+
+# Logs
+logs/
+*.log
+*.gz
+
+# Database files
+*.db
+*.sqlite
+*.h2.db
+
+# Test coverage
+coverage/
+*.coverage
+.coverage
+htmlcov/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Docker
+docker-compose.override.yml
+
+# Node (if any frontend is added later)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Keep Maven wrapper files
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
