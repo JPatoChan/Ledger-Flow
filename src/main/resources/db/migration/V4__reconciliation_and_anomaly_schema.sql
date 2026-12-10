@@ -1,5 +1,8 @@
 -- V4__reconciliation_and_anomaly_schema.sql
 
+-- Drop the reconciliation_result table if needed to recreate with new schema
+DROP TABLE IF EXISTS reconciliation_result CASCADE;
+
 CREATE TABLE reconciliation_result (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     account_id UUID NOT NULL,

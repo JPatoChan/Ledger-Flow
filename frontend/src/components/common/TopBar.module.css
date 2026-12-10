@@ -1,0 +1,48 @@
+.topBar {
+  height: 64px;
+  background-color: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-20);
+  gap: var(--spacing-16);
+}
+
+.toggleButton {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: var(--spacing-8);
+  border-radius: 6px;
+  transition: background-color 150ms ease-in-out;
+}
+
+.toggleButton:hover {
+  background-color: var(--color-background-hover);
+}
+
+@media (max-width: 768px) {
+  .toggleButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.userArea {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.username {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
