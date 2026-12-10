@@ -7,6 +7,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/api/queryClient';
 import { Layout } from '@/components/common/Layout';
 import { OverviewPage } from '@/pages/OverviewPage';
+import { ReportingPage } from '@/pages/ReportingPage';
 import '@/styles/global.css';
 
 function App() {
@@ -22,7 +23,7 @@ function App() {
             {/* <Route path="/reconciliation" element={<ReconciliationPage />} /> */}
             {/* <Route path="/batch" element={<BatchPage />} /> */}
             {/* <Route path="/anomalies" element={<AnomaliesPage />} /> */}
-            {/* <Route path="/reporting" element={<ReportingPage />} /> */}
+            <Route path="/reporting" element={<ReportingPage />} />
             {/* <Route path="/settings" element={<SettingsPage />} /> */}
           </Route>
         </Routes>

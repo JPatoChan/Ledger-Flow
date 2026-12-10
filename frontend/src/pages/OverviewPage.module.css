@@ -12,7 +12,7 @@
 
 .chartsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-20);
 }
 
@@ -45,4 +45,30 @@
   .overview {
     gap: var(--spacing-20);
   }
+}
+
+.compactReporting {
+  gap: 16px;
+}
+
+.compactReporting .kpiGrid,
+.compactReporting .chartsGrid {
+  gap: 12px;
+}
+
+.compactReporting .chartsGrid > div {
+  padding: 14px;
+}
+
+.compactReporting .chartTitle {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.compactReporting .chartsGrid > div > div {
+  margin-bottom: 6px !important;
+}
+
+.compactReporting .chartsGrid :global(.recharts-responsive-container) {
+  height: 190px !important;
 }
