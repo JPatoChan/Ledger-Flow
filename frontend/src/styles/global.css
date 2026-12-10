@@ -19,6 +19,19 @@
   --color-info: #2563eb;
   --color-medium-anomaly: #f59e0b;
   --color-low-anomaly: #eab308;
+  
+  /* Component semantic colors (for components) */
+  --color-primary: #C5A047;
+  --color-secondary: #A3822C;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F9F7F3;
+  --color-background: #F7F4EB;
+  --color-background-hover: #EEE9DD;
+  --color-text-primary: #292824;
+  --color-text-secondary: #716B60;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E5E0D7;
+  --color-error: #dc2626;
 
   /* Typography */
   --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -46,13 +59,25 @@
   --line-height-body: 1.5;
   --line-height-small: 1.4;
 
-  /* Spacing */
+  /* Spacing - both names for backward compatibility */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
   --space-2xl: 48px;
+  
+  /* Spacing by pixel (for component compatibility) */
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-48: 48px;
 
   /* Border Radius */
   --radius-sm: 4px;

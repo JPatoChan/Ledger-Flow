@@ -1,11 +1,11 @@
 .sidebar {
   width: 260px;
   height: 100vh;
-  background-color: var(--color-primary);
+  background-color: var(--color-charcoal);
   color: var(--color-text-inverse);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-graphite);
   transition: transform 200ms ease-in-out;
   position: relative;
   z-index: 100;
@@ -59,7 +59,7 @@
 .monogram {
   width: 40px;
   height: 40px;
-  background-color: var(--color-secondary);
+  background-color: var(--color-mustard-gold);
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@
 .navItem.active {
   background-color: rgba(0, 0, 0, 0.2);
   color: var(--color-text-inverse);
-  border-left: 4px solid var(--color-secondary);
+  border-left: 4px solid var(--color-mustard-gold);
   padding-left: calc(var(--spacing-20) - 4px);
 }
 
@@ -149,7 +149,7 @@
 
 .badge {
   display: inline-block;
-  background-color: var(--color-secondary);
+  background-color: var(--color-mustard-gold);
   color: var(--color-text-inverse);
   padding: 2px 8px;
   border-radius: 4px;

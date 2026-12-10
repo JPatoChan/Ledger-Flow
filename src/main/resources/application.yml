@@ -38,7 +38,7 @@ spring:
     job:
       enabled: true
     jdbc:
-      schema: classpath:org/springframework/batch/core/schema-postgresql.sql
+      initialize-database: false
   
   jackson:
     serialization:

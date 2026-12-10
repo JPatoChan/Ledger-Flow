@@ -20,10 +20,10 @@ CREATE TABLE reconciliation_result (
     FOREIGN KEY (external_transaction_id) REFERENCES external_transaction(id)
 );
 
-CREATE INDEX idx_reconciliation_account ON reconciliation_result(account_id);
-CREATE INDEX idx_reconciliation_status ON reconciliation_result(status);
-CREATE INDEX idx_reconciliation_created ON reconciliation_result(created_at);
-CREATE INDEX idx_reconciliation_internal_txn ON reconciliation_result(internal_transaction_id);
+CREATE INDEX IF NOT EXISTS idx_reconciliation_account ON reconciliation_result(account_id);
+CREATE INDEX IF NOT EXISTS idx_reconciliation_status ON reconciliation_result(status);
+CREATE INDEX IF NOT EXISTS idx_reconciliation_created ON reconciliation_result(created_at);
+CREATE INDEX IF NOT EXISTS idx_reconciliation_internal_txn ON reconciliation_result(internal_transaction_id);
 
 CREATE TABLE anomaly_record (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -35,8 +35,8 @@ CREATE TABLE anomaly_record (
     FOREIGN KEY (transaction_id) REFERENCES internal_transaction(id)
 );
 
-CREATE INDEX idx_anomaly_transaction ON anomaly_record(transaction_id);
-CREATE INDEX idx_anomaly_severity ON anomaly_record(severity);
-CREATE INDEX idx_anomaly_rule ON anomaly_record(rule_id);
-CREATE INDEX idx_anomaly_created ON anomaly_record(created_at);
-CREATE INDEX idx_anomaly_transaction_rule ON anomaly_record(transaction_id, rule_id);
+CREATE INDEX IF NOT EXISTS idx_anomaly_transaction ON anomaly_record(transaction_id);
+CREATE INDEX IF NOT EXISTS idx_anomaly_severity ON anomaly_record(severity);
+CREATE INDEX IF NOT EXISTS idx_anomaly_rule ON anomaly_record(rule_id);
+CREATE INDEX IF NOT EXISTS idx_anomaly_created ON anomaly_record(created_at);
+CREATE INDEX IF NOT EXISTS idx_anomaly_transaction_rule ON anomaly_record(transaction_id, rule_id);
